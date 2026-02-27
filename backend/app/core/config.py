@@ -1,3 +1,4 @@
+from pydantic import Field
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -12,19 +13,19 @@ class Settings(BaseSettings):
     postgres_db: str = "retail_os"
     postgres_user: str = "retail"
     postgres_password: str = "retail"
-    postgres_host: str = "localhost"
-    postgres_port: int = 5432
+    postgres_host: str = Field(...)
+    postgres_port: int = Field(...)
 
     # Redis supports async pipeline job state + cache-oriented workloads.
-    redis_host: str = "localhost"
-    redis_port: int = 6379
-    redis_db: int = 0
-    pipeline_job_ttl_seconds: int = 86400
+    redis_host: str = Field(...)
+    redis_port: int = Field(...)
+    redis_db: int = Field(...)
+    pipeline_job_ttl_seconds: int = Field(...)
 
     # Internal service discovery endpoints for orchestration calls.
-    ingestion_service_url: str = "http://ingestion-service:8010"
-    etl_service_url: str = "http://etl-service:8020"
-    feature_store_service_url: str = "http://feature-store-service:8030"
+    ingestion_service_url: str = Field(...)
+    etl_service_url: str = Field(...)
+    feature_store_service_url: str = Field(...)
 
     model_config = SettingsConfigDict(env_file=".env", env_file_encoding="utf-8", case_sensitive=False)
 
